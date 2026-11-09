@@ -3,11 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>RGB_WiFi</title>
+    <style>
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+        }
+    </style>
 </head>
 <body>
     <form action="/leds" method="GET">
-        <input type=""
+        <label for="red">R</label>
+        <input type="range" id="red" name="R" min="0" max="255" value="0">
+        <label for="green">G</label>
+        <input type="range" id="green" name="G" min="0" max="255" value="0">
+        <label for="blue">B</label>
+        <input type="range" id="blue" name="B" min="0" max="255" value="0">
     </form>
+    <script>
+        const form = document.querySelector("form");
+        form.addEventListener("input",(event)=>{
+            if(event.target.matches("input")){
+                form.requestSubmit();
+            }
+        });
+    </script>
 </body>
 </html>
