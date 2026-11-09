@@ -7,7 +7,40 @@ const int led_R = 5; //d5
 const int led_G = 18; //d18
 const int led_B = 19; //d19
 
-const char* PAGINA_WEB = "<!DOCTYPE html>..."; //TODO
+const char* PAGINA_WEB = R"rawliteral(<!DOCTYPE html>
+<html lang="pt_br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RGB_WiFi</title>
+    <style>
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <form action="/leds" method="GET">
+        <label for="red">R</label>
+        <input type="range" id="red" name="R" min="0" max="255" value="0">
+        <label for="green">G</label>
+        <input type="range" id="green" name="G" min="0" max="255" value="0">
+        <label for="blue">B</label>
+        <input type="range" id="blue" name="B" min="0" max="255" value="0">
+    </form>
+    <script>
+        const form = document.querySelector("form");
+        form.addEventListener("input",(event)=>{
+            if(event.target.matches("input")){
+                form.requestSubmit();
+            }
+        });
+    </script>
+</body>
+</html>)rawliteral";
 
 void rotaRaiz() {
   servidor.send(200, "text/html", PAGINA_WEB);
@@ -39,7 +72,7 @@ void setup() {
 
   Serial.begin(115200);
   WiFi.mode(WIFI_AP); // define o modo de operação como ponto de acesso
-  bool deuCertoCriarOWiFi = WiFi.softAP("SSID", "SENHA"); // substitua com o nome e senha da sua rede Wi-Fi
+  bool deuCertoCriarOWiFi = WiFi.softAP("ESP32_Professor", "12345678"); // substitua com o nome e senha da sua rede Wi-Fi
   if(deuCertoCriarOWiFi) {
       Serial.print("IP do servidor: ");
       Serial.println(WiFi.softAPIP());
