@@ -19,9 +19,10 @@ Conjunto paramétrico de modelos 3D em **OpenSCAD** para impressão em peças se
 | [04_tampa_cabecote.scad](file:04_tampa_cabecote.scad) | Tampa superior removível chanfrada com abas de alinhamento | Exportar `stl/04_tampa_cabecote.stl` (1x) |
 | [05_rotor_interno.scad](file:05_rotor_interno.scad) | Peça única: disco de travamento (`Ø32 mm`, 3 entalhes a 120°) + disco encoder (`Ø44 mm`, 3 fendas) | Exportar `stl/05_rotor_interno.stl` (1x) |
 | [06_cubo_tripe.scad](file:06_cubo_tripe.scad) | Cubo cônico com 3 alojamentos a 45° (120° entre si) + tampa frontal decorativa | Exportar `stl/06_cubo_tripe.stl` (1x) |
-| [07_eixo_e_travas.scad](file:07_eixo_e_travas.scad) | Eixo principal chaveado (`7,2 × 7,2 mm` / `Ø10 mm`), `bucha_traseira`, clipe `trava_eixo` e 2 pinos | Exportar `stl/07_eixo_e_travas.stl` (1x) |
+| [07_eixo_e_travas.scad](file:07_eixo_e_travas.scad) | Eixo principal chaveado (`7,2 × 7,2 mm` / cauda `Ø7,0 mm`), `bucha_traseira` (`Ø10,0 / Ø7,3 mm`, parede `1,35 mm`), clipe `trava_eixo` e 2 pinos | Exportar `stl/07_eixo_e_travas.stl` (1x) |
 | [08_braco.scad](file:08_braco.scad) | Braço tubular `Ø14 × 120 mm` com espiga de encaixe `Ø13,5 × 15,5 mm` | Exportar `stl/08_braco.stl` (**imprimir 3x**) |
 | [catraca_completa.scad](file:catraca_completa.scad) | Montagem mestre com modos `montado`, `corte_mecanismo`, `explodido` e `mesa_impressao` | Visualização e conferência geral |
+| [vista_explodida.scad](file:vista_explodida.scad) | Vista explodida interativa em 3D com peças travadas, linhas-guia, corte e Customizer | Inspeção de detalhes internos e encaixes |
 
 Os arquivos `.stl` pré-compilados encontram-se na pasta `stl/` e as imagens de validação na pasta `renders/`.
 

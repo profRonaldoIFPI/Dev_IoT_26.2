@@ -114,7 +114,9 @@ mancal_diam_furo        = eixo_diam_mancal + 2 * folga_mancal; // 10.4 mm
 eixo_quad_lado          = 7.2;
 rotor_furo_quad         = eixo_quad_lado + folga_chaveta;      // 7.5 mm
 eixo_chanfro_quad       = 0.7;    // Chanfro nas arestas do quadrado p/ passar livre no mancal Ø10.4
-eixo_plano_impressao    = -eixo_quad_lado / 2;                 // -3.6 mm (base plana contínua)
+eixo_cauda_diam         = 7.0;    // Cauda traseira cilíndrica (passa livre pelo rotor 7.5x7.5 mm)
+bucha_furo_diam         = eixo_cauda_diam + folga_eixo;        // 7.3 mm (parede uniforme 1.35 mm p/ bico 0.4 mm)
+eixo_plano_impressao    = -3.20;  // Base plana contínua (2.84 mm de apoio na cauda Ø7.0 e 7.2 mm no quadrado)
 
 mancal_tras_w_inicio    = -35.0;
 mancal_tras_w_fim       = -29.0;

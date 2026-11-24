@@ -78,60 +78,63 @@ module catraca_completa(
     }
     else if (modo == "explodido") {
         // Base abaixada
-        translate([0, 0, -45])
+        translate([0, 0, -65])
             color([0.16, 0.17, 0.19]) base_catraca(para_impressao = false);
 
         // Coluna central
         color([0.24, 0.26, 0.29]) coluna_catraca(para_impressao = false);
 
         // Cabeçote elevado acima da espiga da coluna
-        translate([0, 0, 45]) {
+        translate([0, 0, 55]) {
             color([0.36, 0.39, 0.43])
                 cabecote_catraca(para_impressao = false, corte_visualizacao = false);
 
-            // Tampa explodida para cima
-            translate([0, 0, 75])
+            // Tampa explodida bem acima do núcleo interno
+            translate([0, 0, 145])
                 color([0.40, 0.43, 0.47]) tampa_cabecote(para_impressao = false);
 
-            // Eletrônica explodida para cima/lateral
-            translate([0, 65, 30])
-                para_espaco_mecanismo()
-                    encoder_no_mecanismo();
+            // Núcleo interno elevado acima da boca do cabeçote (zero colisão)
+            translate([0, 0, 90])
+                para_espaco_mecanismo() {
+                    translate([0, -32, 0])
+                        encoder_no_mecanismo();
 
-            translate([-15, 0, 80])
-                para_espaco_mecanismo()
-                    solenoide_no_mecanismo(acionado = solenoide_acionado);
+                    translate([-26, 0, 0])
+                        solenoide_no_mecanismo(acionado = solenoide_acionado);
 
-            // Rotor interno erguido acima da abertura superior
-            translate([0, 0, 50])
-                para_espaco_mecanismo()
-                    color([0.18, 0.58, 0.82]) rotor_interno(para_impressao = false);
+                    rotate([0, 0, angulo_rotor])
+                        color([0.18, 0.58, 0.82]) rotor_interno(para_impressao = false);
 
-            // Eixo, travas, cubo e braços explodidos ao longo do eixo +w / -w
+                    translate([0, 0, -18])
+                        rotate([0, 0, angulo_rotor])
+                            color([0.92, 0.65, 0.15]) bucha_traseira(para_impressao = false);
+
+                    translate([0, 0, -36])
+                        color([0.92, 0.45, 0.12]) trava_eixo(para_impressao = false);
+                }
+
+            // Eixo, cubo, tampa frontal e braços explodidos pela face 45° (+w)
             para_espaco_mecanismo() {
-                translate([0, 0, -45])
-                    color([0.92, 0.45, 0.12]) trava_eixo(para_impressao = false);
-                translate([0, 0, -25])
-                    color([0.92, 0.65, 0.15]) bucha_traseira(para_impressao = false);
+                rotate([0, 0, angulo_rotor]) {
+                    translate([0, 0, 52])
+                        color([0.85, 0.25, 0.25]) eixo_principal(para_impressao = false);
 
-                translate([0, 0, 55])
-                    color([0.85, 0.25, 0.25]) eixo_principal(para_impressao = false);
+                    translate([0, 0, 92])
+                        color([0.62, 0.65, 0.69]) cubo_tripe(para_impressao = false, incluir_tampa = false);
 
-                translate([0, 0, 105])
-                    color([0.62, 0.65, 0.69]) cubo_tripe(para_impressao = false, incluir_tampa = false);
+                    translate([0, 0, 132])
+                        color([0.14, 0.15, 0.17]) tampa_cubo(para_impressao = false);
 
-                translate([0, 0, 145])
-                    color([0.14, 0.15, 0.17]) tampa_cubo(para_impressao = false);
-
-                translate([0, 0, 105])
-                    for (i = [0 : 2]) {
-                        rotate([0, 0, i * 120])
-                        translate([0, 0, cubo_w_orig_braco])
-                        rotate([0, cubo_ang_braco, 0])
-                        translate([0, 0, 40])
-                            color([0.78, 0.80, 0.84])
-                                braco_catraca(para_impressao = false);
-                    }
+                    translate([0, 0, 92])
+                        for (i = [0 : 2]) {
+                            rotate([0, 0, i * 120])
+                            translate([0, 0, cubo_w_orig_braco])
+                            rotate([0, cubo_ang_braco, 0])
+                            translate([0, 0, 38])
+                                color([0.78, 0.80, 0.84])
+                                    braco_catraca(para_impressao = false);
+                        }
+                }
             }
         }
     }
